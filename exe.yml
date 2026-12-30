@@ -1,0 +1,16 @@
+name: EXE Yap
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --onefile --noconsole --collect-all soundcard ses_tetik.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ses_tetik
+          path: dist/ses_tetik.exe

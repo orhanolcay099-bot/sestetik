@@ -1,0 +1,7 @@
+__pycache__/
+ses.npz
+ses_ayar.json
+ogrenilen.wav
+build/
+dist/
+*.spec
